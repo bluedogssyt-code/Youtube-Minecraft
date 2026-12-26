@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ytcraft",
-  "version": "1.0.0",
+  "version": "${version}",
   "name": "YTCraft",
   "description": "Watch YouTube inside Minecraft.",
   "environment": "client",

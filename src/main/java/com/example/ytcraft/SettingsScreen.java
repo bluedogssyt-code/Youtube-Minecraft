@@ -51,7 +51,11 @@ public class SettingsScreen extends Screen {
             c.skipAds = !c.skipAds;
             b.setMessage(onOff("Skip ads", c.skipAds));
         }).bounds(x + 102, 184, 98, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(x, 208, 200, 20).build());
+        addRenderableWidget(Button.builder(onOff("Auto update", c.autoUpdate), b -> {
+            c.autoUpdate = !c.autoUpdate;
+            b.setMessage(onOff("Auto update", c.autoUpdate));
+        }).bounds(x, 208, 98, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(x + 102, 208, 98, 20).build());
     }
 
     private static Component side() {

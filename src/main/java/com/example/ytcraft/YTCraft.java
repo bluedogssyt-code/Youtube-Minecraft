@@ -19,6 +19,7 @@ public class YTCraft implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = Config.load();
+        if (config.autoUpdate) Updater.start();
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("ytcraft", "main"));
         KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.ytcraft.open", InputConstants.Type.KEYBOARD, SDLScancode.SDL_SCANCODE_KP_2, category));
@@ -52,6 +53,10 @@ public class YTCraft implements ClientModInitializer {
             }
             MiniPlayer.tick(client);
             ShortsScroll.tick();
+            if (Updater.message != null && client.player != null) {
+                tell(client, Updater.message);
+                Updater.message = null;
+            }
             while (nextShort.consumeClick()) {
                 if (config.enabled) ShortsScroll.next();
             }
