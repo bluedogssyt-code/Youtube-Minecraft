@@ -43,10 +43,14 @@ public class SettingsScreen extends Screen {
         addRenderableWidget(new Slider(x, 160, (c.miniPercent - 15) / 35.0,
                 v -> c.miniPercent = 15 + (int) Math.round(v * 35),
                 v -> "Mini player size: " + (15 + (int) Math.round(v * 35)) + "%"));
-        addRenderableWidget(Button.builder(onOff("Auto scroll Shorts", c.autoScrollShorts), b -> {
+        addRenderableWidget(Button.builder(onOff("Auto Shorts", c.autoScrollShorts), b -> {
             c.autoScrollShorts = !c.autoScrollShorts;
-            b.setMessage(onOff("Auto scroll Shorts", c.autoScrollShorts));
-        }).bounds(x, 184, 200, 20).build());
+            b.setMessage(onOff("Auto Shorts", c.autoScrollShorts));
+        }).bounds(x, 184, 98, 20).build());
+        addRenderableWidget(Button.builder(onOff("Skip ads", c.skipAds), b -> {
+            c.skipAds = !c.skipAds;
+            b.setMessage(onOff("Skip ads", c.skipAds));
+        }).bounds(x + 102, 184, 98, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(x, 208, 200, 20).build());
     }
 

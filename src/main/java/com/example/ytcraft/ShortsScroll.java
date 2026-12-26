@@ -6,6 +6,14 @@ class ShortsScroll {
 
     private static final String SCRIPT = """
             window.__ytcAuto = %s;
+            window.__ytcSkip = %s;
+            if (!window.__ytcAds) {
+              window.__ytcAds = setInterval(function () {
+                if (!window.__ytcSkip) return;
+                var skip = document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern');
+                if (skip) skip.click();
+              }, 500);
+            }
             if (!window.__ytcTimer) {
               var last = 0, src = '', wait = 0;
               window.__ytcTimer = setInterval(function () {
@@ -24,9 +32,15 @@ class ShortsScroll {
               }, 200);
             }""";
 
+    static void next() {
+        if (YTCraft.browser == null) return;
+        var cef = YTCraft.browser.getCefBrowser();
+        cef.executeJavaScript("if (location.pathname.startsWith('/shorts/')) document.querySelector('#navigation-button-down button')?.click();", cef.getURL(), 0);
+    }
+
     static void tick() {
         if (YTCraft.browser == null || ticks++ % 20 != 0) return;
         var cef = YTCraft.browser.getCefBrowser();
-        cef.executeJavaScript(SCRIPT.formatted(YTCraft.config.autoScrollShorts), cef.getURL(), 0);
+        cef.executeJavaScript(SCRIPT.formatted(YTCraft.config.autoScrollShorts, YTCraft.config.skipAds), cef.getURL(), 0);
     }
 }

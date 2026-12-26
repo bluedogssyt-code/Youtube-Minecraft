@@ -28,6 +28,8 @@ public class YTCraft implements ClientModInitializer {
                 "key.ytcraft.settings", InputConstants.Type.KEYBOARD, SDLScancode.SDL_SCANCODE_PAUSE, category));
         KeyMapping mini = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.ytcraft.mini", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, category));
+        KeyMapping nextShort = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.ytcraft.next", InputConstants.Type.KEYBOARD, SDLScancode.SDL_SCANCODE_KP_3, category));
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ytcraft", "mini_player"), MiniPlayer::render);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -50,6 +52,9 @@ public class YTCraft implements ClientModInitializer {
             }
             MiniPlayer.tick(client);
             ShortsScroll.tick();
+            while (nextShort.consumeClick()) {
+                if (config.enabled) ShortsScroll.next();
+            }
             while (settings.consumeClick()) {
                 if (!config.enabled) tell(client, "YTCraft is off. Press the toggle key to turn it on.");
                 else if (client.gui.screen() == null) client.gui.setScreen(new SettingsScreen(null));

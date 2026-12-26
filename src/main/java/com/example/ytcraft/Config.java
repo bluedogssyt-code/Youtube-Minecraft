@@ -16,6 +16,7 @@ public class Config {
     public boolean miniOnLeft = false;
     public int miniPercent = 30;       // mini player width, % of screen
     public boolean autoScrollShorts = false;
+    public boolean skipAds = true;
     public String homeUrl = "https://www.youtube.com";
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

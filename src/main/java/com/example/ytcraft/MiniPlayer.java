@@ -19,12 +19,11 @@ class MiniPlayer {
     private static int ticks;
     private static boolean shorts;
 
-    // Shorts: show only the video, cropped to fill the tall window
-    private static final String SHORT_ONLY = """
-            var v = Array.from(document.querySelectorAll('video')).find(x => !x.paused)
-                || document.querySelector('#shorts-player video');
+    // Shows only the video: Shorts are cropped to fill, regular videos keep their shape
+    private static final String ONLY_VIDEO = """
+            var v = document.querySelector('PLAYER video');
             var old = document.getElementById('ytcraft-mini');
-            if (old && old.dataset.kind !== 'short') old.remove();
+            if (old && old.dataset.kind !== 'PLAYER') old.remove();
             if (v) {
               document.querySelectorAll('.ytcraft-v,.ytcraft-a').forEach(e => e.classList.remove('ytcraft-v', 'ytcraft-a'));
               v.classList.add('ytcraft-v');
@@ -32,27 +31,18 @@ class MiniPlayer {
               if (!document.getElementById('ytcraft-mini')) {
                 var s = document.createElement('style');
                 s.id = 'ytcraft-mini';
-                s.dataset.kind = 'short';
+                s.dataset.kind = 'PLAYER';
                 s.textContent = 'html,body{overflow:hidden!important}body *{visibility:hidden!important}'
                   + '.ytcraft-a{transform:none!important;contain:none!important;filter:none!important;perspective:none!important;'
                   + 'will-change:auto!important;container-type:normal!important;clip-path:none!important}'
                   + 'video.ytcraft-v{visibility:visible!important;position:fixed!important;left:0!important;top:0!important;'
-                  + 'width:100vw!important;height:100vh!important;object-fit:cover!important;transform:none!important;z-index:2147483647!important}';
+                  + 'width:100vw!important;height:100vh!important;object-fit:FIT!important;transform:none!important;z-index:2147483647!important}';
                 document.head.appendChild(s);
               }
+            } else {
+              document.getElementById('ytcraft-mini')?.remove();
             }""";
 
-    // Makes the YouTube video fill the whole page, or puts the page back to normal
-    private static final String VIDEO_ONLY = """
-            if (!document.getElementById('ytcraft-mini') && document.querySelector('#movie_player video')) {
-              var s = document.createElement('style');
-              s.id = 'ytcraft-mini';
-              s.textContent = '#movie_player{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:999999!important;background:#000}'
-                + '#movie_player video{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain}'
-                + '#masthead-container{display:none!important}';
-              document.head.appendChild(s);
-              window.dispatchEvent(new Event('resize'));
-            }""";
     private static final String NORMAL = """
             var s = document.getElementById('ytcraft-mini');
             document.querySelectorAll('.ytcraft-v,.ytcraft-a').forEach(e => e.classList.remove('ytcraft-v', 'ytcraft-a'));
@@ -77,7 +67,8 @@ class MiniPlayer {
             applied = true;
             ticks = 0;
         }
-        if (ticks++ % 5 == 0) run(shorts ? SHORT_ONLY : VIDEO_ONLY);   // again after page changes
+        if (ticks++ % 5 == 0) run(ONLY_VIDEO.replace("PLAYER", shorts ? "#shorts-player" : "#movie_player")
+                .replace("FIT", shorts ? "cover" : "contain"));   // again after page changes
     }
 
     static void restore() {
