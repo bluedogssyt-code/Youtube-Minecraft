@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "ytcraft",
+  "version": "1.0.0",
+  "name": "YTCraft",
+  "description": "Watch YouTube inside Minecraft.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.ytcraft.YTCraft"] },
+  "depends": { "minecraft": "~26.4", "java": ">=25", "fabric-api": "*", "mcef-modern": "*" }
+}
